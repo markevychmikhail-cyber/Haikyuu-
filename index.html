@@ -142,7 +142,36 @@
           Кожне очко, кожен крок і кожен подих команди — це рух до нової мети.
           Готовий вирушити в шлях до перемоги?
         </p>
-        <a href="#top" class="btn btn-primary">Повернутися вгору</a>
+        <form class="join-form" action="input.html" method="get">
+          <div class="form-field">
+            <label for="join-name">Ім’я</label>
+            <input
+              type="text"
+              id="join-name"
+              name="name"
+              minlength="2"
+              maxlength="50"
+              pattern="[А-Яа-яІіЇїЄєҐґA-Za-z\s\-]+"
+              placeholder="Наприклад, Іван"
+              required
+            />
+            <span class="field-message" aria-live="polite">Введіть ім’я (мінімум 2 символи)</span>
+          </div>
+
+          <div class="form-field">
+            <label for="join-email">Електронна пошта</label>
+            <input
+              type="email"
+              id="join-email"
+              name="email"
+              placeholder="name@example.com"
+              required
+            />
+            <span class="field-message" aria-live="polite">Введіть коректну адресу e-mail</span>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Приєднатися</button>
+        </form>
       </div>
     </section>
   </main>

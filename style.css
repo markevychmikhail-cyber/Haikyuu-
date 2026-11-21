@@ -377,11 +377,118 @@ img {
   color: var(--muted);
 }
 
+.join-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.join-form .btn {
+  grid-column: 1 / -1;
+  justify-self: center;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.form-field label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text);
+  font-family: inherit;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.form-field input::placeholder {
+  color: rgba(201, 213, 228, 0.55);
+}
+
+.form-field input:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 3px rgba(106, 200, 255, 0.15);
+}
+
+.form-field input:not(:placeholder-shown):invalid {
+  border-color: var(--accent);
+  background: rgba(241, 91, 91, 0.08);
+  box-shadow: 0 0 0 3px rgba(241, 91, 91, 0.12);
+}
+
+.form-field input:not(:placeholder-shown):valid {
+  border-color: #67d391;
+  background: rgba(103, 211, 145, 0.08);
+  box-shadow: 0 0 0 3px rgba(103, 211, 145, 0.1);
+}
+
+.field-message {
+  min-height: 1.2em;
+  font-size: 0.76rem;
+  color: transparent;
+  line-height: 1.2;
+}
+
+.form-field input:not(:placeholder-shown):invalid + .field-message {
+  color: #ff8585;
+}
+
 .footer {
   padding: 1.5rem 2rem 3rem;
   text-align: center;
   color: var(--muted);
   background: #060a12;
+}
+
+.success-page {
+  min-height: calc(100vh - 90px);
+  display: grid;
+  place-items: center;
+  padding: 4rem 8vw;
+  background:
+    linear-gradient(rgba(7, 11, 17, 0.72), rgba(7, 11, 17, 0.92)),
+    url("./images/animevolleyball2.webp") center / cover;
+}
+
+.success-card {
+  max-width: 700px;
+  padding: 3rem;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: rgba(9, 16, 22, 0.9);
+  box-shadow: var(--shadow);
+}
+
+.success-card h1 {
+  margin: 0 0 1rem;
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.success-card p:not(.section-tag) {
+  max-width: 540px;
+  margin: 0 auto 2rem;
+  color: var(--muted);
 }
 
 @media (max-width: 960px) {
@@ -410,6 +517,10 @@ img {
     flex-wrap: wrap;
     justify-content: center;
     padding-top: 1rem;
+  }
+
+  .join-form {
+    grid-template-columns: 1fr;
   }
 
   .menu {
